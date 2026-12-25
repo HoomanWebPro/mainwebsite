@@ -1,0 +1,41 @@
+# DrWebPro | تنظیمات Apache برای هاست‌های اشتراکی .com (cPanel)
+# FA: فشرده‌سازی، کش مرورگر، صفحه‌ی 404 و هدرهای امنیتی.
+# EN: Compression, browser caching, custom 404 and security headers for Apache hosts.
+
+# ۱) صفحه‌ی 404 سفارشی
+ErrorDocument 404 /404.html
+
+# ۲) پیش‌فرض پوشه‌ها
+DirectoryIndex index.html
+
+# ۳) فشرده‌سازی متن‌ها
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml
+</IfModule>
+
+# ۴) کش مرورگر
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType audio/wav "access plus 1 month"
+</IfModule>
+
+# ۵) هدرهای امنیتی پایه
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ۶) اجبار HTTPS (بعد از فعال‌شدن SSL، علامت # را بردارید)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]

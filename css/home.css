@@ -1,0 +1,120 @@
+/* ==========================================================================
+   DrWebPro | css/home.css — صحنه‌های صفحه‌ی خانه
+   ساختار: بوم WebGL ثابت در پشت (z-index: 0) + ۶ صحنه‌ی HTML روی آن (z-index: 1)
+   ========================================================================== */
+
+/* ---------- بوم سه‌بعدی ---------- */
+.stage {
+  position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%;
+  opacity: 0; pointer-events: none; transition: opacity 1.4s ease;       /* بعد از آماده‌شدن WebGL محو می‌شود تو */
+}
+.stage.is-ready { opacity: 1; }
+
+/* ==========================================================================
+   صحنه ۱: Hero
+   ========================================================================== */
+.scene--hero { padding-block-end: 6rem; }
+.hero { display: grid; justify-items: start; gap: 1.5rem; max-width: 46rem; }
+.hero__title { font-size: var(--fs-h1); line-height: var(--lh-display); }
+.hero__line { display: block; }
+.hero__line + .hero__line { margin-block-start: .12em; font-size: .46em; line-height: 1.5; color: var(--text-2); }   /* سطر دوم: نقش‌ِ توضیحی */
+.hero__pulse { width: min(100%, 26rem); height: auto; overflow: visible; }
+.hero__pulse path {
+  fill: none; stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: draw 1.8s .35s cubic-bezier(.6, 0, .2, 1) both;   /* رسم یک‌باره‌ی خط ضربان هنگام ورود */
+}
+.hero__lead { max-width: 34rem; color: var(--text-2); font-size: var(--fs-md); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block-start: .4rem; }
+.scroll-hint {
+  position: absolute; inset-inline-start: var(--gutter); inset-block-end: 1.6rem; display: flex; align-items: center; gap: .8rem;
+  color: var(--text-3); font-size: .8125rem;
+}
+.scroll-hint__line { width: 2.6rem; height: 1px; background: var(--coral); }
+@media (max-width: 47.99rem) {
+  .scene--hero { justify-content: flex-end; }       /* موبایل: متن پایین؛ بالای صفحه برای نشانگر و ریبون سه‌بعدی */
+  .scroll-hint { display: none; }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {                                   /* پرده‌ی تیره‌ی نرم پشت متن تا خوانایی با ریبون سه‌بعدی حفظ شود */
+    content: ''; position: absolute; inset: -3rem -1rem -1rem; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(4, 30, 34, .62) 28%, rgba(4, 30, 34, .4));
+  }
+}
+
+/* ==========================================================================
+   صحنه ۲: سوابق
+   ========================================================================== */
+.scene--proof { min-height: auto; padding-block: clamp(5rem, 14vh, 9rem); }
+.facts { display: grid; gap: 3.4rem 2rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.fact { display: grid; align-content: start; gap: .4rem; }
+.fact__num {
+  order: 1; font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-num);
+  line-height: .95; font-variant-numeric: tabular-nums;
+}
+.fact__pulse { order: 2; width: min(100%, 11rem); height: auto; margin-block: .25rem .5rem; overflow: visible; }
+.fact__pulse path { fill: none; stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fact__label { order: 3; max-width: 16rem; color: var(--text-2); font-size: var(--fs-md); line-height: 1.6; }
+@media (min-width: 56rem) {                          /* پله‌پله پایین می‌رود؛ مثل اوجِ ضربان‌ها */
+  .fact:nth-child(2) { margin-block-start: 3rem; }
+  .fact:nth-child(3) { margin-block-start: 6rem; }
+}
+
+/* ==========================================================================
+   صحنه ۳: دو دنیا
+   ========================================================================== */
+.scene--worlds { padding-block: clamp(5rem, 12vh, 8rem); }
+.worlds { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 6vw, 5rem); margin-block-start: clamp(2rem, 5vw, 3.5rem); }
+.world { display: grid; align-content: start; gap: .7rem; }
+.world .frame { margin-block-end: .8rem; }
+.world__text { max-width: 30rem; color: var(--text-2); }
+@media (min-width: 56rem) {
+  .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .world--web { margin-block-start: 5rem; }          /* ستون دوم پایین‌تر: چیدمان نامتقارن */
+}
+
+/* ==========================================================================
+   صحنه ۴: نمونه‌کارها (دسکتاپ: گالری افقیِ پین‌شده؛ موبایل: اسکرول افقیِ لمسی)
+   ========================================================================== */
+.scene--work { justify-content: flex-start; padding-block: calc(var(--header-h) + 1.5rem) 2rem; overflow: hidden; }
+.work__head { display: grid; gap: .5rem; margin-block-end: clamp(1.2rem, 3vh, 2.2rem); }
+.work__note { color: var(--text-3); font-size: var(--fs-sm); }
+.work__viewport { position: relative; }
+.work__track { display: flex; align-items: flex-start; gap: clamp(1.5rem, 4vw, 4rem); width: max-content; margin: 0; padding: 0 var(--gutter); list-style: none; }
+.project { flex: none; display: grid; align-content: start; gap: 1.1rem; width: min(80vw, 33rem); }
+.project--phone { width: min(52vw, 12.5rem); }
+.project--end { place-items: center; align-self: center; width: min(55vw, 14rem); }
+.project__meta { display: grid; gap: .3rem; }
+.project__sector { color: var(--mint); font-size: var(--fs-sm); font-weight: 600; }
+.project__links { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-block-start: .5rem; }
+.project__badge {
+  justify-self: start; padding: 0 .65rem; border: 1px dashed rgba(255, 135, 145, .75); border-radius: .4rem;
+  color: var(--coral-hi); font-size: .75rem; line-height: 1.8;     /* مرجانیِ روشن‌تر: کنتراست AA برای متن کوچک */
+}
+.project__title { font-size: var(--fs-h3); }
+.project__text { max-width: 26rem; color: var(--text-2); font-size: var(--fs-sm); }
+@media (max-width: 63.99rem) {                       /* بدون پین: اسکرول افقی بومیِ لمسی */
+  .scene--work { min-height: auto; overflow: visible; padding-block: 5rem 3rem; }
+  .work__viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .work__viewport::-webkit-scrollbar { display: none; }
+  .project { scroll-snap-align: center; }
+}
+
+/* ==========================================================================
+   صحنه ۵: روش کار + ابزارها
+   ========================================================================== */
+.process { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+.tech__title { font-size: var(--fs-h3); }
+.tech__list { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.tech__list li { padding: .3rem 1rem; border: 1px solid var(--line); border-radius: .5rem; font-weight: 600; direction: ltr; line-height: 1.7; }
+@media (min-width: 60rem) {                          /* ستون ابتدا: متن؛ ستون انتها خالی می‌ماند تا چرخ سه‌بعدی فناوری‌ها آنجا دیده شود */
+  .process { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: start; }
+  .process > * { grid-column: 1; }
+}
+
+/* ==========================================================================
+   صحنه ۶: دعوت نهایی
+   ========================================================================== */
+.scene--cta { padding-block-end: 6rem; }
+.cta { display: grid; justify-items: start; gap: 1.5rem; max-width: 44rem; }
+.cta__title { font-size: var(--fs-h2); }
+.cta__text { max-width: 32rem; color: var(--text-2); font-size: var(--fs-md); }
+.cta .social { margin-block-start: .6rem; }

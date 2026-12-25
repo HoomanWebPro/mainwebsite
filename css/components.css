@@ -1,0 +1,152 @@
+/* ==========================================================================
+   DrWebPro | css/components.css — دکمه‌ها، تگ‌ها، شبکه‌های اجتماعی، قاب دستگاه‌ها، صفحه‌ی موقت
+   ========================================================================== */
+
+/* ---------- دکمه‌ها ---------- */
+.btn {
+  --btn-bg: transparent; --btn-fg: var(--white);
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.1rem; padding: .65rem 1.6rem; border: 1.5px solid transparent; border-radius: .8rem;
+  background: var(--btn-bg); color: var(--btn-fg); font: inherit; font-size: var(--fs-base); font-weight: 700; line-height: 1.3;
+  text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s var(--ease);
+}
+.btn--primary { --btn-bg: var(--coral); --btn-fg: var(--ink); }                 /* متن تیره روی مرجانی: کنتراست AA */
+.btn--primary:hover { --btn-bg: var(--coral-hi); }
+.btn--ghost { border-color: rgba(191, 232, 223, .45); }
+.btn--ghost:hover { border-color: var(--mint); background: rgba(191, 232, 223, .08); }
+.btn:active { transform: translateY(1px); }
+.btn--sm { min-height: 2.6rem; padding: .35rem 1.1rem; font-size: var(--fs-sm); }
+.btn--lg { min-height: 3.7rem; padding: .85rem 2.3rem; font-size: var(--fs-md); }
+
+/* ---------- آیکون‌ها ---------- */
+.icon { width: 1.25rem; height: 1.25rem; flex: none; }
+
+/* ---------- فهرست تگ‌های فناوری ---------- */
+.taglist { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.taglist li {
+  padding: .05rem .7rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--text-2);
+  font-size: .8125rem; line-height: 1.8; direction: ltr;
+}
+
+/* ---------- شبکه‌های اجتماعی ---------- */
+.social { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.social--row { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; }
+.social__link { display: inline-flex; align-items: center; gap: .6rem; color: var(--text-2); text-decoration: none; font-size: var(--fs-sm); }
+.social__link:hover { color: var(--white); }
+.social__link:hover span { text-decoration: underline; }
+
+/* ---------- نشان «آماده‌ی پذیرش پروژه» ---------- */
+.status { display: inline-flex; align-items: center; gap: .65rem; color: var(--text-2); font-size: var(--fs-sm); }
+.status__dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--aqua); animation: ping 2.6s infinite; }
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(79, 216, 196, .55); }
+  70%, 100% { box-shadow: 0 0 0 .7rem rgba(79, 216, 196, 0); }
+}
+
+/* ==========================================================================
+   قاب دستگاه‌ها: هر نوع شکل خودش را دارد (ویندوز تیز، مرورگر متوسط، موبایل گرد)
+   ========================================================================== */
+.frame {
+  position: relative; overflow: hidden; isolation: isolate; background: #05242A;
+  border: 1px solid rgba(191, 232, 223, .32);
+}
+.frame--win { border-radius: var(--r-win); aspect-ratio: 16 / 10; }
+.frame--browser { border-radius: var(--r-browser); aspect-ratio: 16 / 10; }
+.frame--phone { width: min(100%, 12.5rem); aspect-ratio: 9 / 18.5; border-radius: var(--r-phone); border: .45rem solid #0F535C; }
+
+.frame__bar {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  height: 2.1rem; padding-inline: .8rem; background: #0B343B; border-block-end: 1px solid rgba(191, 232, 223, .16);
+}
+.frame__title { overflow: hidden; color: var(--text-2); font-size: .75rem; white-space: nowrap; text-overflow: ellipsis; }
+.frame__ctl, .frame__dots { display: flex; align-items: center; gap: .55rem; }
+.frame__ctl i { display: block; width: .65rem; height: .65rem; border: 1.5px solid var(--mint); opacity: .75; }
+.frame__ctl i:nth-child(1) { height: .3rem; border-width: 0 0 1.5px; }            /* کوچک‌کردن */
+.frame__ctl i:nth-child(3) {                                                          /* بستن (×) */
+  border: 0;
+  background:
+    linear-gradient(45deg, transparent 44%, var(--mint) 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, var(--mint) 44% 56%, transparent 56%);
+}
+.frame__dots i { width: .6rem; height: .6rem; border-radius: 50%; }
+.frame__dots i:nth-child(1) { background: var(--coral); }
+.frame__dots i:nth-child(2) { background: var(--mint); opacity: .7; }
+.frame__dots i:nth-child(3) { background: var(--aqua); opacity: .7; }
+.frame__url {
+  flex: 1; height: 1.2rem; margin-inline-start: .8rem; padding-inline: .7rem; border-radius: .6rem; background: rgba(191, 232, 223, .12);
+  color: var(--text-2); font-size: .72rem; line-height: 1.2rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.frame__notch { position: absolute; inset-block-start: .5rem; inset-inline: 0; z-index: 3; width: 34%; height: .85rem; margin-inline: auto; border-radius: 1rem; background: #031619; }
+
+.frame__screen { position: absolute; inset-inline: 0; inset-block: 2.1rem 0; overflow: hidden; }
+.frame--phone .frame__screen { inset-block-start: 0; }
+.screen__flip { width: 100%; }
+html[dir='rtl'] .screen__flip { transform: scaleX(-1); }               /* «صفحه‌ی» تزئینی در RTL آینه می‌شود */
+.screen__art { display: block; width: 100%; height: auto; will-change: transform; }
+
+/* ---------- صفحه‌ی موقت و ۴۰۴ ---------- */
+.scene--stub { min-height: 80vh; min-height: 80svh; }
+.stub { display: grid; gap: 1.2rem; justify-items: start; max-width: 40rem; }
+.stub__badge {
+  padding: .1rem .9rem; border: 1px solid rgba(255, 135, 145, .6); border-radius: .5rem; color: var(--coral-hi); font-size: var(--fs-sm); font-weight: 700;
+}
+.stub__title { font-size: var(--fs-h2); }
+.stub__text { color: var(--text-2); font-size: var(--fs-md); }
+.stub__code { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-num); line-height: .9; }
+.stub__flat { width: min(100%, 20rem); height: 1.3rem; }
+.stub__flat path { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; }
+
+
+/* ==========================================================================
+   مشترک بین صفحه‌ها: خط ضربان، لینک متنی، کارت تایپوگرافیِ پروژه، مراحل
+   ========================================================================== */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pulse-line { display: block; width: min(100%, 26rem); height: auto; overflow: visible; }
+.pulse-line path {
+  fill: none; stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: draw 1.8s .25s cubic-bezier(.6, 0, .2, 1) both;     /* رسم یک‌باره */
+}
+.textlink {
+  display: inline-flex; align-items: center; gap: .4rem; color: var(--white); font-weight: 600; text-decoration: underline;
+  text-decoration-color: rgba(255, 93, 108, .75); text-decoration-thickness: 2px; text-underline-offset: .3em;
+}
+.textlink:hover { text-decoration-color: var(--coral); }
+.textlink .icon, .btn .icon { width: 1.05em; height: 1.05em; }
+html[dir='rtl'] .icon--external { transform: scaleX(-1); }                             /* پیکان لینک خارجی در RTL آینه می‌شود */
+
+/* رنگِ هر پروژه (برای کارت تایپوگرافی) */
+.frame[data-tone='aqua'] { --tone: #4FD8C4; --tone-rgb: 79, 216, 196; }
+.frame[data-tone='mint'] { --tone: #BFE8DF; --tone-rgb: 191, 232, 223; }
+.frame[data-tone='white'] { --tone: #FFFFFF; --tone-rgb: 255, 255, 255; }
+.frame[data-tone='coral'] { --tone: #FF5D6C; --tone-rgb: 255, 93, 108; }
+.screen__mono {
+  display: grid; place-content: center; justify-items: center; gap: .5rem; height: 100%; text-align: center;
+  background: radial-gradient(90% 80% at 50% 15%, rgba(var(--tone-rgb, 79, 216, 196), .24), transparent 70%), #05242A;
+}
+.mono__letters { font-family: var(--font-display); font-weight: var(--fw-display); font-size: clamp(3.2rem, 9vw, 6.4rem); line-height: 1; color: var(--tone, var(--aqua)); }
+.mono__pulse { width: 5.5rem; height: auto; overflow: visible; }
+.mono__pulse path { fill: none; stroke: var(--tone, var(--aqua)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mono__sector { color: var(--text-2); font-size: .8125rem; }
+.screen__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* مراحل «روش کار» (صفحه‌ی خانه با اسکرول پر می‌شود؛ صفحه‌ی خدمات کامل است) */
+.steps {
+  position: relative; display: grid; gap: 2.2rem; margin: 0; padding: 0; padding-inline-start: 4.4rem; list-style: none;
+}
+.steps::before, .steps::after {                      /* ریل عمودی + خط رنگیِ در حال پرشدن با اسکرول */
+  content: ''; position: absolute; inset-block: .7rem; inset-inline-start: 1.35rem; width: 2px;
+}
+.steps::before { background: var(--line); }
+.steps::after {
+  background: linear-gradient(var(--aqua), var(--coral)); transform-origin: top; transform: scaleY(var(--sp, 0));
+}
+.step { position: relative; }
+.step__no {
+  position: absolute; inset-inline-start: -4.4rem; inset-block-start: .1rem; display: grid; place-items: center;
+  width: 2.8rem; height: 2.8rem; border: 2px solid var(--coral); border-radius: 50%; background: var(--ink);
+  font-family: var(--font-display); font-weight: var(--fw-display); font-size: 1.25rem; line-height: 1;
+}
+.step__title { font-size: var(--fs-h3); }
+.step__text { max-width: 28rem; color: var(--text-2); }
+.steps--static::after { transform: scaleY(1); }

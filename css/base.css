@@ -1,0 +1,81 @@
+/* ==========================================================================
+   DrWebPro | css/base.css — ریست، تایپوگرافی پایه، ابزارهای کمکی
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;               /* با باز/بسته‌شدن منو، صفحه نمی‌پرد */
+  scroll-padding-block-start: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background-color: var(--teal);
+  overflow-x: clip;                       /* هیچ‌وقت اسکرول افقی نداشته باشیم */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* پس‌زمینه‌ی زنده (گرادیان + درخششِ طیفی) پشت بوم سه‌بعدی */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(75% 60% at var(--gx) var(--gy), var(--glow), transparent 64%),
+    linear-gradient(180deg, var(--bg-a), var(--bg-b));
+  pointer-events: none;
+}
+
+img, svg, canvas { max-width: 100%; }
+img { height: auto; display: block; }
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  text-wrap: balance;
+}
+html[lang='en'] h1, html[lang='en'] h2 { letter-spacing: -.02em; }   /* فقط انگلیسی؛ فارسی هرگز letter-spacing نمی‌گیرد */
+.h2 { font-size: var(--fs-h2); }
+.h3 { font-size: var(--fs-h3); }
+
+a { color: inherit; }
+::selection { background: var(--coral); color: var(--ink); }
+
+/* فوکوس کیبورد همیشه دیده می‌شود */
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- ابزارهای کمکی ---------- */
+.container { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; inset-inline-start: 1rem; inset-block-start: -4rem; z-index: 200;
+  padding: .6rem 1rem; background: var(--coral); color: var(--ink); font-weight: 700; border-radius: .5rem;
+  transition: inset-block-start .2s;
+}
+.skip-link:focus { inset-block-start: 1rem; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* احترام به کاربرانی که حرکت کمتر می‌خواهند */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+}

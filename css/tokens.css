@@ -1,0 +1,63 @@
+/* ==========================================================================
+   DrWebPro | css/tokens.css — توکن‌های طراحی (رنگ، تایپ، ابعاد)
+   FA: برای تغییر ظاهر کل سایت، فقط همین فایل را ویرایش کنید.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* ---------- رنگ‌های برند (طبق جدول شما) ---------- */
+  --teal: #0A3A40;        /* رنگ اصلی (پس‌زمینه‌ها) */
+  --coral: #FF5D6C;       /* رنگ تأکید: خط، دکمه، لینک مهم */
+  --white: #FFFFFF;       /* متن روی زمینه‌ی تیره */
+  --mint: #BFE8DF;        /* متن ثانویه */
+  /* ---------- مشتق‌شده از لوگو ---------- */
+  --ink: #062A2F;         /* سبز-آبیِ عمیق‌تر: هدر، فوتر، متن روی دکمه‌ی مرجانی (کنتراست ≈ 5:1) */
+  --ink-deep: #041E22;
+  --aqua: #4FD8C4;        /* درخشش آبیِ لوگو؛ ابتدای «طیف برند» */
+  --coral-hi: #FF8791;    /* مرجانی روشن‌تر برای hover */
+
+  --text: var(--white);
+  --text-2: rgba(191, 232, 223, .9);     /* متن ثانویه (≈ 9:1 روی زمینه‌ی تیره) */
+  --text-3: rgba(191, 232, 223, .66);
+  --line: rgba(191, 232, 223, .22);
+
+  /* ---------- پس‌زمینه‌ی زنده: JS با اسکرول مقدارها را در طیف برند جابه‌جا می‌کند ---------- */
+  --bg-a: #0B4047;
+  --bg-b: #062A2F;
+  --glow: rgba(79, 216, 196, .20);
+  --gx: 72%;
+  --gy: 24%;
+
+  /* ---------- تایپوگرافی ---------- */
+  --font-body: 'Vazirmatn Variable', 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-display: 'Lalezar', 'Vazirmatn Variable', 'Segoe UI', Tahoma, sans-serif;
+  --fw-display: 400;                      /* Lalezar فقط یک وزن دارد */
+  --lh-body: 1.95;                        /* فارسی به فاصله‌ی خطِ بیشتری نیاز دارد */
+  --lh-display: 1.25;
+  --fs-sm: .9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.1875rem;
+  --fs-h3: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  --fs-h2: clamp(2.1rem, 1.1rem + 3.8vw, 4.4rem);
+  --fs-h1: clamp(2.7rem, .9rem + 7.2vw, 7rem);
+  --fs-num: clamp(4.6rem, 1.8rem + 12.5vw, 11.5rem);
+
+  /* ---------- ابعاد ---------- */
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --maxw: 78rem;
+  --header-h: 4.5rem;
+  --r-win: 6px;                           /* پنجره‌ی ویندوز: گوشه‌ی تیز */
+  --r-browser: 14px;                      /* مرورگر: گوشه‌ی متوسط */
+  --r-phone: 34px;                        /* موبایل: گوشه‌ی گرد */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* انگلیسی: تیترها با Bricolage، فاصله‌ی خط کمتر */
+html[lang='en'] {
+  --font-display: 'Bricolage Grotesque Variable', 'Vazirmatn Variable', 'Segoe UI', system-ui, sans-serif;
+  --fw-display: 700;
+  --lh-body: 1.68;
+  --lh-display: 1.04;
+  --fs-h1: clamp(2.5rem, .9rem + 6.2vw, 6.2rem);
+  --fs-h2: clamp(2rem, 1rem + 3.4vw, 4rem);
+}
